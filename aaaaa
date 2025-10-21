@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Person Info Lookup</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin:auto; background:#f0f4f8;}
+    h2 { text-align:center; }
+    input, textarea { width:100%; padding:8px; margin:6px 0; border-radius:5px; border:1px solid #ccc; }
+    button { padding:10px 15px; border:none; background:#007bff; color:white; border-radius:5px; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    .result { background:#fff; padding:10px; border-radius:8px; margin-top:10px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+  <h2>Person Info Lookup</h2>
+
+  <div>
+    <h3>Add Person Details</h3>
+    <input id="pname" placeholder="Name">
+    <input id="page" placeholder="Age" type="number">
+    <input id="pphone" placeholder="Phone">
+    <input id="pemail" placeholder="Email">
+    <textarea id="pnotes" placeholder="Notes / Additional info"></textarea>
+    <button onclick="addPerson()">Save Person</button>
+  </div>
+
+  <div style="margin-top:20px;">
+    <h3>Search Person</h3>
+    <input id="searchName" placeholder="Enter name to search">
+    <button onclick="searchPerson()">Search</button>
+  </div>
+
+  <div id="results"></div>
+
+  <script>
+    const people = [];
+
+    function addPerson() {
+      const name = document.getElementById('pname').value.trim();
+      if (!name) { alert("Enter a name"); return; }
+      const person = {
+        name,
+        age: document.getElementById('page').value,
+        phone: document.getElementById('pphone').value,
+        email: document.getElementById('pemail').value,
+        notes: document.getElementById('pnotes').value
+      };
+      people.push(person);
+      alert("Saved: " + name);
+      document.getElementById('pname').value='';
+      document.getElementById('page').value='';
+      document.getElementById('pphone').value='';
+      document.getElementById('pemail').value='';
+      document.getElementById('pnotes').value='';
+    }
+
+    function searchPerson() {
+      const query = document.getElementById('searchName').value.trim().toLowerCase();
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+      if (!query) { resultsDiv.innerHTML = '<p>Please enter a name to search.</p>'; return; }
+      const matches = people.filter(p => p.name.toLowerCase() === query);
+      if (matches.length === 0) { resultsDiv.innerHTML = '<p>No matching person found.</p>'; return; }
+      matches.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'result';
+        div.innerHTML = `<strong>Name:</strong> ${p.name}<br>
+                         <strong>Age:</strong> ${p.age}<br>
+                         <strong>Phone:</strong> ${p.phone}<br>
+                         <strong>Email:</strong> ${p.email}<br>
+                         <strong>Notes:</strong> ${p.notes}`;
+        resultsDiv.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
